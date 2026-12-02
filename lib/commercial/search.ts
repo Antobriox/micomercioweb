@@ -76,13 +76,13 @@ function priceForSearch(variant: Variant) {
     ? price.amountInMinorUnits : null;
 }
 
-export function searchProducts(products: readonly Product[], filters: Filters) {
+export function searchProducts(products: readonly Product[], filters: Filters, priceRanges: readonly { min: number; max: number }[] = []) {
   const text = normalizeSearch(filters.q);
   const terms = text.split(/\s+/).filter(Boolean);
   const min = filters.minimo ? minorUnits(filters.minimo) : 0;
   const max = filters.maximo ? minorUnits(filters.maximo) : Infinity;
   const invalidRange = max < min;
-  const hasPriceFilter = !!(filters.maximo || filters.minimo);
+  const hasPriceFilter = !!(filters.maximo || filters.minimo || priceRanges.length);
   if (invalidRange) return { matches: [], invalidRange };
 
   const matches = products.flatMap((product) => {
@@ -94,6 +94,7 @@ export function searchProducts(products: readonly Product[], filters: Filters) {
     const variants = product.variants.filter((variant) => {
       const price = priceForSearch(variant);
       if (hasPriceFilter && (price === null || price < min || price > max)) return false;
+      if (priceRanges.length && (price === null || !priceRanges.some((range) => price >= range.min && price <= range.max))) return false;
       if (filters.disponibilidad === "disponible") return purchaseLimit(variant) > 0;
       if (filters.disponibilidad === "agotado") return variant.availableQuantity === 0;
       if (filters.disponibilidad === "sin-informacion") return variant.availableQuantity !== 0 && purchaseLimit(variant) === 0;

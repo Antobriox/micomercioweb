@@ -6,7 +6,7 @@ test("la demostración identifica modo y entorno y conserva el cierre comercial"
   page.on("pageerror", (error) => errors.push(error.message));
   const response = await page.goto("/");
   expect(response?.headers()["x-robots-tag"]).toContain("noindex");
-  await expect(page.getByRole("heading", { name: "Comisariato Mi Comercio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tus productos de siempre, ahora también en línea" })).toBeVisible();
   await expect(page.getByText("Los pedidos comerciales están deshabilitados.", { exact: false })).toBeVisible();
 
   const diagnostics = page.getByRole("link", { name: "Consultar entorno de prueba" });

@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingBasket } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
@@ -26,10 +26,10 @@ export function CartCount({ showLabel = true }: { showLabel?: boolean }) {
   const count = account.mode === "account" ? account.lines.reduce((total, { quantity }) => total + quantity, 0) : guest;
   return showLabel ? (
     <Link href="/carrito" aria-label={`Carrito, ${count} ${count === 1 ? "artículo" : "artículos"}`}
-      className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-brand sm:px-3">
-      <ShoppingBasket size={20} aria-hidden="true" />
+      className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-brand">
+      <ShoppingCart size={20} aria-hidden="true" className="shrink-0" />
       <span className="hidden sm:inline">Carrito</span>
-      <span className="min-w-6 rounded-full bg-brand px-1.5 py-0.5 text-center text-xs text-white" aria-hidden="true">{count}</span>
+      <span className="min-w-6 rounded-full bg-accent px-1.5 py-0.5 text-center text-xs text-white" aria-hidden="true">{count}</span>
       <span className="sr-only" role="status">Carrito, {count} {count === 1 ? "artículo" : "artículos"}</span>
     </Link>
   ) : (

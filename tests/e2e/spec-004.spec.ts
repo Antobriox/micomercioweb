@@ -22,7 +22,7 @@ test("la cabecera móvil conserva accesos, foco y destinos", async ({ page }) =>
   await menu.press("Enter");
   await navigation.getByRole("link", { name: "Categorías" }).click();
   await expect(page.getByRole("heading", { name: "Categorías" })).toBeVisible();
-  await page.getByRole("link", { name: "Despensa" }).click();
+  await page.getByRole("region", { name: "Todas las categorías" }).getByRole("link", { name: "Despensa", exact: true }).click();
   await expect(page).toHaveURL(/categoria=despensa/);
   await expect(page.getByRole("heading", { name: "Arroz de prueba" })).toBeVisible();
   expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(320);

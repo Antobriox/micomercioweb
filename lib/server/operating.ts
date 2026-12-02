@@ -16,6 +16,21 @@ export type OperatingDay = {
 export const weekdays = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] as const;
 
 type OperatingHours = { day: number; store_open: string; store_close: string; web_open: string; web_close: string };
+
+export function storeHourGroups(week: OperatingHours[] | null) {
+  const groups: { first: number; last: number; span: string }[] = [];
+  for (const day of week ?? []) {
+    const span = `${day.store_open.slice(0, 5)}–${day.store_close.slice(0, 5)}`;
+    const previous = groups.at(-1);
+    if (previous?.span === span && previous.last + 1 === day.day) previous.last = day.day;
+    else groups.push({ first: day.day, last: day.day, span });
+  }
+  return groups.map(({ first, last, span }) => ({
+    label: first === last ? weekdays[first - 1] : `${weekdays[first - 1]} a ${weekdays[last - 1].toLocaleLowerCase("es")}`,
+    span,
+  }));
+}
+
 export async function operatingWeek(): Promise<OperatingHours[] | null> {
   const client = getTransientSupabaseClient();
   if (!client) return weekdays.map((_, index) => ({

@@ -6,9 +6,9 @@ test("la oferta tiene comparación verificable y vigencia en la ficha", async ({
   await page.setViewportSize({ width: 390, height: 820 });
   await page.goto("/promociones");
   await expect(page.getByText("Ofertas de demostración.")).toBeVisible();
-  await expect(page.getByText("16 % de descuento")).toBeVisible();
+  await expect(page.getByText("−16 %", { exact: true })).toBeVisible();
   await expect(page.locator("del")).toHaveCount(1);
-  await page.getByRole("link", { name: "Arroz de prueba" }).click();
+  await page.getByRole("link", { name: "Arroz de prueba", exact: true }).click();
   await page.getByLabel("Presentación").selectOption("demo-arroz-1-kg");
   await expect(page.locator("time")).toHaveCount(2);
   await page.getByRole("button", { name: "Agregar al carrito" }).click();

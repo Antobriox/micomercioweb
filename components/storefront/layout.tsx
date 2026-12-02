@@ -1,11 +1,14 @@
-import { Store, UserRound } from "lucide-react";
+import { ChevronRight, House, MapPin, UserRound } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { helpNavigation, mainNavigation } from "../../lib/navigation";
+import { DesktopNavigation } from "./desktop-navigation";
 import { CartCount } from "./cart-count";
 import { MobileNavigation } from "./mobile-navigation";
 import { SearchBox } from "./search-box";
+
+export { StoreFooter } from "./store-footer";
 
 export function StoreHeader() {
   return (
@@ -14,57 +17,51 @@ export function StoreHeader() {
         Saltar al contenido
       </a>
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-8">
+        <div className="mx-auto grid max-w-[96rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-8 lg:py-3 xl:px-10">
           <div className="flex min-w-0 items-center gap-1">
             <MobileNavigation />
-            <Link href="/" className="flex min-h-11 items-center gap-2 text-brand">
-              <Store size={23} aria-hidden="true" className="hidden shrink-0 sm:block" />
-              <span className="font-display text-sm leading-tight font-extrabold sm:text-lg lg:text-xl">Comisariato<br className="sm:hidden" /> Mi Comercio</span>
+            <Link href="/" aria-label="Comisariato Mi Comercio, inicio" className="flex min-h-11 min-w-0 items-center">
+              <Image src="/logo/mi%20Comercio.png" alt="" width={2169} height={725}
+                sizes="(min-width: 1280px) 256px, (min-width: 1024px) 224px, (min-width: 640px) 176px, (min-width: 375px) 144px, 112px"
+                className="h-auto w-28 min-[375px]:w-36 sm:w-44 lg:w-56 xl:w-64" />
             </Link>
           </div>
           <SearchBox />
-          <div className="col-start-3 row-start-1 flex items-center gap-1">
+          <div className="col-start-3 row-start-1 flex items-center gap-1 lg:gap-2">
+            <Link href="/horarios" className="hidden min-h-11 items-center gap-2 px-2 text-brand xl:inline-flex">
+              <MapPin size={24} aria-hidden="true" className="text-accent" />
+              <span className="grid leading-tight"><strong>Portoviejo</strong><span className="text-sm text-muted">Retiro en tienda</span></span>
+            </Link>
             <Link href="/acceso" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2 font-semibold text-brand">
-              <UserRound size={19} aria-hidden="true" /><span className="sr-only md:not-sr-only">Cuenta</span>
+              <UserRound size={20} aria-hidden="true" /><span className="sr-only md:not-sr-only">Cuenta</span>
             </Link>
             <CartCount />
           </div>
         </div>
-        <nav aria-label="Navegación principal" className="mx-auto hidden max-w-7xl gap-6 px-6 text-sm font-semibold text-brand lg:flex">
-          {mainNavigation.map(({ href, label }) => (
-            <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-sm hover:underline">{label}</Link>
-          ))}
-        </nav>
+        <DesktopNavigation />
       </header>
     </>
   );
 }
 
-export function StoreFooter() {
+export function Breadcrumbs({ links, className }: { links: readonly { label: string; href?: string }[]; className?: string }) {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 sm:flex-row sm:items-start sm:justify-between sm:px-8">
-        <div>
-          <p className="font-display text-lg font-extrabold text-brand">Comisariato Mi Comercio</p>
-          <p className="mt-1 text-sm text-muted">Portoviejo, Manabí, Ecuador</p>
-        </div>
-        <nav aria-label="Información y ayuda" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {helpNavigation.map(({ href, label }) => <Link key={href} href={href} className="ui-link">{label}</Link>)}
-        </nav>
-      </div>
-    </footer>
-  );
-}
-
-export function Breadcrumbs({ links }: { links: readonly { label: string; href?: string }[] }) {
-  return (
-    <nav aria-label="Ruta de navegación" className="mb-5 text-sm text-muted">
-      <ol className="flex flex-wrap items-center gap-x-2">
-        <li><Link href="/" className="ui-link">Inicio</Link></li>
+    <nav aria-label="Ruta de navegación" className={className}>
+      <ol className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 text-sm sm:gap-x-2">
+        <li>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand/8 px-3.5 font-bold text-brand hover:bg-brand/15">
+            <House size={17} aria-hidden="true" />
+            Inicio
+          </Link>
+        </li>
         {links.map(({ label, href }) => (
-          <li key={label} className="flex items-center gap-2">
-            <span aria-hidden="true">/</span>
-            {href ? <Link href={href} className="ui-link">{label}</Link> : <span aria-current="page">{label}</span>}
+          <li key={label} className="flex min-w-0 max-w-full items-center gap-1 sm:gap-2">
+            <ChevronRight size={15} className="shrink-0 text-muted" aria-hidden="true" />
+            {href ? (
+              <Link href={href} className="inline-flex min-h-11 min-w-0 items-center rounded-lg px-2 py-1 font-semibold wrap-anywhere text-brand hover:bg-brand/8">{label}</Link>
+            ) : (
+              <span aria-current="page" className="min-w-0 rounded-full bg-error-surface px-3.5 py-2 font-bold wrap-anywhere text-accent-hover">{label}</span>
+            )}
           </li>
         ))}
       </ol>
@@ -79,7 +76,7 @@ export function StorePage({ title, parents = [], children }: {
 }) {
   return (
     <main className="mx-auto min-h-[55vh] max-w-7xl px-5 py-8 sm:px-8">
-      <Breadcrumbs links={[...parents, { label: title }]} />
+      <Breadcrumbs className="mb-4" links={[...parents, { label: title }]} />
       <h1 className="mb-5 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
       {children}
     </main>

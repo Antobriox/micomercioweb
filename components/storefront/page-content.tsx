@@ -2,10 +2,10 @@ import { ProductImage } from "./product-image";
 import { TextLink } from "../ui/primitives";
 import type { CmsContent, CmsSlug } from "../../lib/editorial/cms";
 
-export function PageContent({ content, slug, preview = false }: { content: CmsContent; slug: CmsSlug; preview?: boolean }) {
+export function PageContent({ content, slug, preview = false, showContact = true }: { content: CmsContent; slug: CmsSlug; preview?: boolean; showContact?: boolean }) {
   return <div className="space-y-4">
     {content.body && <p className="max-w-prose whitespace-pre-line">{content.body}</p>}
-    {slug === "contacto" && <address className="flex flex-col items-start gap-2 not-italic">
+    {slug === "contacto" && showContact && <address className="flex flex-col items-start gap-2 not-italic">
       {content.address && <p>{content.address}</p>}
       {content.phone && <TextLink href={`tel:${content.phone.replace(/[^\d+]/g, "")}`}>{content.phone}</TextLink>}
       {content.email && <TextLink href={`mailto:${content.email}`}>{content.email}</TextLink>}

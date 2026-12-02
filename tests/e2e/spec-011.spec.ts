@@ -2,9 +2,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("un visitante abre una ficha, ve la foto de prueba y agrega una presentación con teclado", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 820 });
+  await page.setViewportSize({ width: 390, height: 650 });
   await page.goto("/catalogo?categoria=despensa");
-  const product = page.getByRole("link", { name: "Arroz de prueba" });
+  const product = page.getByRole("link", { name: "Arroz de prueba", exact: true });
+  await expect(product).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 240));
   await product.focus();
   const position = await page.evaluate(() => window.scrollY);

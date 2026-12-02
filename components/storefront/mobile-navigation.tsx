@@ -30,10 +30,10 @@ export function MobileNavigation() {
         <span className="sr-only">Menú principal</span>
       </summary>
       <nav aria-label="Menú móvil" className="absolute top-full left-0 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-        {mainNavigation.map(({ href, label }) => (
+        {mainNavigation.map(({ href, label, Icon }) => (
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
-            onClick={close} className="flex min-h-11 items-center rounded-lg px-3 font-semibold text-brand hover:bg-canvas aria-[current=page]:bg-canvas">
-            {label}
+            onClick={close} className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-semibold text-brand hover:bg-canvas aria-[current=page]:bg-canvas">
+            <Icon size={20} aria-hidden="true" className="shrink-0" />{label}
           </Link>
         ))}
       </nav>

@@ -50,7 +50,7 @@ export function SearchBox() {
   }
 
   return (
-    <form action="/buscar" role="search" aria-label="Catálogo" className="relative col-span-3 flex items-center gap-1 rounded-xl border border-border bg-white px-2 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+    <form action="/buscar" role="search" aria-label="Catálogo" className="relative col-span-3 flex items-center gap-1 rounded-full border border-border bg-white px-2 lg:col-span-1 lg:col-start-2 lg:row-start-1"
       onSubmit={(event) => {
         if (expanded && suggestions[active]) {
           event.preventDefault();

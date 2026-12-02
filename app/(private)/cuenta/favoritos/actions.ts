@@ -28,6 +28,7 @@ export async function setFavorite(_previous: string, fields: FormData) {
     });
   if (error) return "No se guardó el cambio. Intenta nuevamente.";
   revalidatePath("/cuenta/favoritos");
+  revalidatePath("/catalogo");
   revalidatePath("/producto/[slug]", "page");
   return "";
 }
